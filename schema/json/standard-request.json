@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "$id": "https://github.internet2.edu/api-schema/namespace-api/blob/draft/schema/json/standard-request.json",
+  "title": "TAP Namespace Standard Request",
+  "description": "Standard Namespace Request",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "description": "Allocation request subject",
+      "type": "string"
+    },
+    "attributes": {
+      "description": "Attributes that may be used to construct tokens",
+      "$ref": "https://github.internet2.edu/raw/api-schema/attribute-dictionary/blob/draft/schema/json/attribute-dictionary.json#/properties/mixed"
+    },
+    "suggestions": {
+      "description": "Number of suggested tokens requested from the Manager",
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [ "subject" ]
+}

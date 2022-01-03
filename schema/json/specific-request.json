@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "$id": "https://github.internet2.edu/api-schema/namespace-api/blob/draft/schema/json/specific-request.json",
+  "title": "TAP Namespace Specific Request",
+  "description": "Specific Namespace Request",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "description": "Allocation request subject",
+      "type": "string"
+    },
+    "status": {
+      "description": "Allocation request status",
+      "type": "string",
+      "enum": [ "active", "reserved" ]
+    },
+    "expiration": {
+      "description": "Time allocation reservation expires",
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [ "subject", "status" ]
+}

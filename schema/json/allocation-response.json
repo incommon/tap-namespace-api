@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "$id": "https://github.internet2.edu/api-schema/namespace-api/blob/draft/schema/json/allocation-response.json",
+  "title": "TAP Namespace Allocation Response",
+  "description": "Namespace allocation response",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "description": "Allocation request subject",
+          "type": "string"
+        },
+        "requester": {
+          "description": "The Namespace Consumer that originally requested this token",
+          "type": "string"
+        },
+        "created": {
+          "description": "Time allocation was created",
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiration": {
+          "description": "Time allocation reservation expires",
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "description": "Allocation request status",
+          "type": "string",
+          "enum": [ "active", "reserved" ]
+        }
+      },
+      "required": [ "subject", "created" ]
+    },
+    "token": {
+      "description": "Namespace allocation",
+      "type": "string"
+    }
+  },
+  "required": [ "token" ]
+}
